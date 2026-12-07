@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do List</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>To Do List</h1>
+        <p id="summary" class="muted"></p>
+      </header>
+
+      <form id="add-form" class="card">
+        <div class="row">
+          <input type="text" name="title" placeholder="Tambah tugas baru..." required autocomplete="off" />
+          <button type="submit" class="btn primary"><i class="ph-bold ph-plus"></i><span>Tambah</span></button>
+        </div>
+        <div class="row file-row">
+          <label class="btn ghost" for="add-image"><i class="ph-bold ph-image"></i><span>Lampirkan gambar</span></label>
+          <input type="file" id="add-image" name="image" accept="image/*" hidden />
+          <span id="add-preview" class="preview" hidden>
+            <img alt="" />
+            <button type="button" class="icon-btn" id="add-clear" title="Batalkan gambar"><i class="ph-bold ph-x"></i></button>
+          </span>
+        </div>
+      </form>
+
+      <p id="error" role="alert"></p>
+
+      <nav class="tabs" id="tabs">
+        <button data-filter="all" class="active">Semua</button>
+        <button data-filter="active">Aktif</button>
+        <button data-filter="done">Selesai</button>
+      </nav>
+
+      <ul id="list" class="card"></ul>
+      <div id="empty" class="empty" hidden>
+        <i class="ph-bold ph-clipboard-text"></i>
+        <p>Belum ada tugas.</p>
+      </div>
+    </main>
+
+    <div id="lightbox" hidden>
+      <button class="icon-btn" id="lightbox-close" title="Tutup"><i class="ph-bold ph-x"></i></button>
+      <img alt="" />
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
