@@ -140,3 +140,99 @@ li.done .title { text-decoration: line-through; color: var(--muted); }
 #lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
 #lightbox .icon-btn { position: absolute; top: 16px; right: 16px; color: #fff; }
 #lightbox .icon-btn:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+
+/* ===== Tampilan lanjutan ===== */
+:root {
+  --bg: #f7f6f3;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --blue: #1f6c9f;
+  --blue-bg: #e1f3fe;
+  --yellow: #956400;
+  --yellow-bg: #fbf3db;
+}
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(600px 400px at 85% -5%, rgba(225, 243, 254, 0.7), transparent 70%),
+    radial-gradient(520px 380px at 0% 15%, rgba(251, 243, 219, 0.7), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+main { max-width: 680px; padding-top: 72px; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--blue); background: var(--blue-bg);
+  padding: 3px 10px; border-radius: 9999px; margin-bottom: 14px;
+}
+.eyebrow i { font-size: 13px; }
+h1 { font-size: 56px; letter-spacing: -0.04em; margin-bottom: 10px; }
+.progress { height: 6px; background: #ecebe7; border-radius: 9999px; overflow: hidden; margin-top: 18px; }
+.progress span {
+  display: block; height: 100%; width: 100%; background: #111;
+  transform-origin: left; transform: scaleX(0); transition: transform 0.6s var(--ease);
+}
+
+.card { border-radius: 14px; transition: box-shadow 0.2s, border-color 0.2s; }
+#add-form { padding: 20px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); }
+#add-form:focus-within { border-color: #d6d5d0; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04); }
+input[type='text'] { padding: 11px 14px; font-size: 16px; border-radius: 8px; transition: border-color 0.15s, box-shadow 0.15s; }
+input[type='text']:focus { box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.06); }
+.btn { padding: 10px 16px; border-radius: 8px; }
+.file-row { padding-top: 12px; border-top: 1px dashed var(--border); }
+.btn.ghost { border-style: dashed; }
+.btn.ghost:hover { border-color: #bdbcb7; color: var(--text); }
+
+.tabs { background: #efeeea; padding: 4px; border-radius: 10px; width: fit-content; margin: 24px 0 14px; }
+.tabs button { border-radius: 7px; padding: 5px 16px; transition: background 0.2s, color 0.2s; }
+.tabs button:hover { background: rgba(255, 255, 255, 0.6); }
+.tabs button.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); }
+
+#list { overflow: hidden; }
+li {
+  padding: 16px 20px; position: relative;
+  transition: background 0.2s;
+  opacity: 0; animation: rise 0.6s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+li:hover { background: #fcfcfb; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.check { width: 24px; height: 24px; border-radius: 8px; }
+.thumb { width: 56px; height: 56px; border-radius: 8px; transition: transform 0.2s var(--ease); }
+.thumb:hover { transform: scale(1.05); }
+.title { font-size: 16px; font-weight: 500; }
+.date { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; }
+.date i { font-size: 12px; }
+
+.badge {
+  font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 2px 10px; border-radius: 9999px; white-space: nowrap;
+}
+.badge.green { background: var(--green-bg); color: var(--green); }
+.badge.yellow { background: var(--yellow-bg); color: var(--yellow); }
+
+.actions { opacity: 0.45; transition: opacity 0.2s; }
+li:hover .actions, li:focus-within .actions { opacity: 1; }
+
+.empty {
+  border: 1px dashed #d9d8d3; border-radius: 14px; background: rgba(255, 255, 255, 0.5);
+  padding: 56px 0;
+}
+.empty i { display: inline-grid; place-items: center; width: 56px; height: 56px; font-size: 26px; background: #efeeea; border-radius: 14px; }
+
+#lightbox { backdrop-filter: blur(6px); animation: fade 0.2s ease; }
+@keyframes fade { from { opacity: 0; } }
+
+@media (max-width: 520px) {
+  h1 { font-size: 42px; }
+  main { padding-top: 48px; }
+  .badge { display: none; }
+  .actions { opacity: 1; }
+  li { padding: 14px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  li { animation: none; opacity: 1; }
+  .progress span { transition: none; }
+}

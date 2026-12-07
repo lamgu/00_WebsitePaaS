@@ -1,4 +1,4 @@
-import '@phosphor-icons/web/bold';
+﻿import '@phosphor-icons/web/bold';
 import './style.css';
 
 const $ = (id) => document.getElementById(id);
@@ -7,6 +7,7 @@ const empty = $('empty');
 const errorEl = $('error');
 const addForm = $('add-form');
 const summary = $('summary');
+const bar = $('bar');
 const lightbox = $('lightbox');
 
 let todos = [];
@@ -67,8 +68,14 @@ function render() {
     ? `${doneCount} dari ${todos.length} tugas selesai`
     : 'Catat apa yang perlu dikerjakan.';
 
+  bar.style.transform = `scaleX(${todos.length ? doneCount / todos.length : 0})`;
+
   const shown = todos.filter((t) => filter === 'all' || (filter === 'done' ? t.done : !t.done));
-  list.replaceChildren(...shown.map((t) => (t.id === editingId ? editRow(t) : viewRow(t))));
+  list.replaceChildren(...shown.map((t, i) => {
+    const row = t.id === editingId ? editRow(t) : viewRow(t);
+    row.style.setProperty('--i', Math.min(i, 8));
+    return row;
+  }));
   empty.hidden = shown.length > 0;
   empty.querySelector('p').textContent = todos.length ? 'Tidak ada tugas di tab ini.' : 'Belum ada tugas.';
 }
@@ -102,7 +109,9 @@ function viewRow(t) {
 
   li.append(el('div', { className: 'body' },
     el('span', { className: 'title', textContent: t.title }),
-    el('span', { className: 'date', textContent: formatDate(t.created_at) })));
+    el('span', { className: 'date' }, icon('calendar-blank'), formatDate(t.created_at))));
+
+  li.append(el('span', { className: t.done ? 'badge green' : 'badge yellow', textContent: t.done ? 'Selesai' : 'Aktif' }));
 
   const edit = el('button', { className: 'icon-btn', title: 'Edit' }, icon('pencil-simple'));
   edit.onclick = () => { editingId = t.id; render(); };
