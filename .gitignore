@@ -2,3 +2,5 @@ node_modules
 todos.db*
 uploads
 dist
+.env
+.vercel

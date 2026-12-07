@@ -20,6 +20,20 @@ async function api(url, options) {
   return data;
 }
 
+const send = (url, method, body) =>
+  api(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+// Kecilkan gambar (maks 1600px, JPEG) lalu kembalikan base64 tanpa prefix.
+async function toBase64(file) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bmp.width * scale);
+  canvas.height = Math.round(bmp.height * scale);
+  canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+}
+
 const run = async (fn) => {
   errorEl.textContent = '';
   try {
@@ -75,16 +89,14 @@ function viewRow(t) {
 
   const check = el('button', { className: 'check', title: t.done ? 'Tandai belum selesai' : 'Tandai selesai' }, icon('check'));
   check.onclick = () => run(async () => {
-    const fd = new FormData();
-    fd.append('done', t.done ? '0' : '1');
-    await api(`/api/todos/${t.id}`, { method: 'PUT', body: fd });
+    await send(`/api/todos/${t.id}`, 'PUT', { done: !t.done });
     await load();
   });
   li.append(check);
 
   if (t.image) {
-    const thumb = el('button', { className: 'thumb', title: 'Lihat gambar' }, el('img', { src: `/uploads/${t.image}`, alt: t.title }));
-    thumb.onclick = () => openLightbox(`/uploads/${t.image}`, t.title);
+    const thumb = el('button', { className: 'thumb', title: 'Lihat gambar' }, el('img', { src: t.image, alt: t.title }));
+    thumb.onclick = () => openLightbox(t.image, t.title);
     li.append(thumb);
   }
 
@@ -130,11 +142,10 @@ function editRow(t) {
   form.onsubmit = (e) => {
     e.preventDefault();
     run(async () => {
-      const fd = new FormData();
-      fd.append('title', title.value);
-      if (file.files[0]) fd.append('image', file.files[0]);
-      if (remove && remove.checked) fd.append('removeImage', '1');
-      await api(`/api/todos/${t.id}`, { method: 'PUT', body: fd });
+      const body = { title: title.value };
+      if (file.files[0]) body.image = await toBase64(file.files[0]);
+      if (remove && remove.checked) body.removeImage = true;
+      await send(`/api/todos/${t.id}`, 'PUT', body);
       editingId = null;
       await load();
     });
@@ -156,7 +167,11 @@ $('add-clear').onclick = () => { addFile.value = ''; updateAddPreview(); };
 addForm.onsubmit = (e) => {
   e.preventDefault();
   run(async () => {
-    await api('/api/todos', { method: 'POST', body: new FormData(addForm) });
+    const f = addFile.files[0];
+    await send('/api/todos', 'POST', {
+      title: addForm.title.value,
+      image: f ? await toBase64(f) : undefined,
+    });
     addForm.reset();
     updateAddPreview();
     await load();
@@ -173,3 +188,4 @@ $('tabs').onclick = (e) => {
 };
 
 run(load);
+
